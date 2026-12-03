@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SkyPort Residence · Altınova, Kepez</title>
+  <meta name="description" content="SkyPort Residence — Antalya Kepez/Altınova'da 11 kat, 2 blok, 278 daire/ofis. Katı seçin, daireyi 3D inceleyin, odaları gezin." />
+  <meta name="theme-color" content="#0b111c" />
+  <meta property="og:title" content="SkyPort Residence · Altınova, Kepez" />
+  <meta property="og:description" content="Şehrin nabzı burada atıyor. Katı seçin, daireyi 3D inceleyin." />
+  <meta property="og:image" content="assets/img/tower-hero.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/tower-hero.webp" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="SkyPort Residence ana sayfa">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SKYPORT</span>
+      <span class="brand-sub">Altınova · Kepez</span>
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#explorer" data-go="tower">Daireler</a>
+      <a href="#olanaklar">Olanaklar</a>
+      <a href="#konum">Konum</a>
+      <a class="btn btn-light" href="#iletisim">Randevu Al</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- ============ EXPLORER (kule → kat → daire → oda) ============ -->
+  <section class="explorer" id="explorer" data-stage="tower" aria-label="Daire seçici">
+
+    <!-- 1) Kule -->
+    <div class="layer layer-tower" aria-hidden="false">
+      <div class="stage" id="towerStage">
+        <img src="assets/img/tower-hero.webp" alt="SkyPort Residence dış cephe görseli" width="1600" height="1230" draggable="false" />
+        <svg id="facadeSvg" viewBox="0 0 1600 1230" aria-hidden="true">
+          <defs>
+            <mask id="dimMask">
+              <rect width="1600" height="1230" fill="#fff" />
+              <polygon id="dimHole" points="" fill="#000" />
+            </mask>
+            <linearGradient id="litGrad" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#ffd59a" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ffb866" stop-opacity=".35" />
+            </linearGradient>
+          </defs>
+          <rect class="dim" width="1600" height="1230" mask="url(#dimMask)" />
+          <g id="floorBands"></g>
+        </svg>
+      </div>
+
+      <div class="hero-scrim"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Pınarlar Grup · Satışta</p>
+        <h1>Şehrin nabzı<br /><em>burada atıyor.</em></h1>
+        <p class="lead">Kepez/Altınova'da 11 kat, 2 blok ve 278 daire/ofis. Bir kat seçin; daireyi 3D inceleyin, odaları gezin.</p>
+        <p class="hint"><span class="pulse"></span>Binanın üzerinde bir kata gelin</p>
+      </div>
+
+      <aside class="floor-rail" aria-label="Kat listesi">
+        <p class="rail-title">Kat seçin</p>
+        <ol id="floorList"></ol>
+      </aside>
+
+      <div class="floor-tip" id="floorTip" role="status" aria-live="polite">
+        <div class="tip-num"><small>Kat</small><span>7</span></div>
+        <div class="tip-body">
+          <strong class="tip-title">1+1 Daire / Ofis</strong>
+          <span class="tip-meta">45 m² net · 60 m² brüt</span>
+          <span class="tip-badge">Satışta</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2) Daire planı -->
+    <div class="layer layer-plan" aria-hidden="true">
+      <div class="plan-bg"></div>
+      <div class="plan-area">
+        <div class="plan-tilt" id="planTilt">
+          <div class="plan-wrap" id="planWrap">
+            <img id="planImg" src="" alt="1+1 daire izometrik 3D planı" draggable="false" />
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+        </div>
+        <div class="plan-views" id="planViews" role="tablist" aria-label="Plan görünümü"></div>
+      </div>
+
+      <aside class="unit-panel" id="unitPanel">
+        <p class="eyebrow"><span id="panelFloor">Kat 7</span> · <span class="ok" id="panelStatus">Satışta</span></p>
+        <h2 id="panelName">1+1 Daire / Ofis</h2>
+        <dl class="unit-stats">
+          <div><dt>Oda</dt><dd id="uRooms">1+1</dd></div>
+          <div><dt>Net</dt><dd><span id="uNet">45</span> m²</dd></div>
+          <div><dt>Brüt</dt><dd><span id="uGross">60</span> m²</dd></div>
+        </dl>
+        <p class="unit-price" id="uPrice"></p>
+        <p class="unit-desc" id="uDesc"></p>
+        <ul class="unit-rooms" id="roomLinks"></ul>
+        <div class="unit-actions">
+          <a class="btn btn-wood" href="#iletisim">Bu daire için randevu al</a>
+          <button class="btn btn-ghost" data-back="tower">← Kat seçimine dön</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3) Oda görünümü -->
+    <div class="layer layer-room" aria-hidden="true">
+      <div class="room-media" id="roomMedia"></div>
+      <div class="room-scrim"></div>
+      <button class="room-back btn btn-ghost" data-back="plan">← Plana dön</button>
+      <div class="room-bar">
+        <div class="room-label">
+          <span class="room-count" id="roomCount">01 / 05</span>
+          <h3 id="roomName">Yatak Odası</h3>
+          <p id="roomNote"></p>
+        </div>
+        <div class="room-nav">
+          <div class="room-thumbs" id="roomThumbs"></div>
+          <div class="room-progress"><span id="roomProgress"></span></div>
+          <div class="room-arrows">
+            <button class="arrow" id="roomPrev" aria-label="Önceki görsel">‹</button>
+            <button class="arrow" id="roomNext" aria-label="Sonraki görsel">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ekmek kırıntısı -->
+    <nav class="crumbs" id="crumbs" aria-label="Konum"></nav>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <!-- ============ PROJE ============ -->
+  <section class="section intro" id="proje">
+    <div class="wrap">
+      <ul class="stats" id="stats"></ul>
+      <div class="split">
+        <div>
+          <p class="eyebrow">Proje</p>
+          <h2>Ticaretin tam merkezinde,<br /><em>esnek bir yaşam.</em></h2>
+          <p>SkyPort Residence, Antalya'nın ticaret ve ulaşım merkezi Kepez/Altınova'da, D400 Karayolu üzerinde yükselir. 278 daire/ofis ve 4 dükkândan oluşan karma kullanımlı proje, dairenizi ister konut ister ofis olarak değerlendirme özgürlüğü sunar.</p>
+          <p>Akıllı ev sistemi, klima, fiber internet ve 275 araçlık kapalı otopark standarttır.</p>
+        </div>
+        <figure class="split-media">
+          <img src="assets/img/tower-corner.webp" alt="SkyPort Residence köşe cephe görseli" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OLANAKLAR ============ -->
+  <section class="section amenities" id="olanaklar">
+    <div class="wrap">
+      <p class="eyebrow">Olanaklar</p>
+      <h2>Bir residence konforu,<br /><em>her gün.</em></h2>
+      <div class="cards" id="amenityCards"></div>
+      <ul class="chips" id="amenityList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ KONUM ============ -->
+  <section class="section location" id="konum">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Konum</p>
+        <h2>Mall of Antalya'ya<br /><em>50 metre.</em></h2>
+        <p>D400 üzerinde, Antalya'nın ana ticaret aksının en yoğun noktasında. Tramvay 100 m, havalimanı 3 km.</p>
+        <ul class="distances" id="distances"></ul>
+        <a class="btn btn-light" id="mapsLink" target="_blank" rel="noopener">Yol tarifi al ↗</a>
+      </div>
+      <figure class="map-frame">
+        <iframe id="mapFrame" title="SkyPort Residence harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ İLETİŞİM ============ -->
+  <section class="section contact" id="iletisim">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Bilgi & Randevu</p>
+        <h2>Size uygun daireyi<br /><em>birlikte seçelim.</em></h2>
+        <p>Güncel durum ve ödeme seçeneklerini iletelim; isterseniz satış ofisinde randevu planlayalım.</p>
+        <p class="contact-line"><a id="phoneLink" href="#"></a></p>
+        <p class="contact-addr" id="address"></p>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <label>Ad Soyad<input name="name" autocomplete="name" required maxlength="80" /></label>
+        <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="20" /></label>
+        <label>E-posta<input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+        <label>İlgilendiğiniz kat
+          <select name="floor" id="formFloor"><option value="">Fark etmez</option></select>
+        </label>
+        <label class="full">Mesajınız<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+        <label class="kvkk full"><input type="checkbox" name="kvkk" required /> Kişisel verilerimin iletişim amacıyla işlenmesini kabul ediyorum.</label>
+        <button class="btn btn-wood full" type="submit">Gönder</button>
+        <p class="form-msg full" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> Pınarlar Grup · SkyPort Residence</span>
+      <span class="muted">Görseller temsilîdir; teknik özellikler değişiklik gösterebilir.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
